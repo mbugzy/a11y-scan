@@ -1,0 +1,66 @@
+/**
+ * a11y.config.js — Sample configuration for the Accessibility Scanner
+ *
+ * This file defines which URLs to scan, which WCAG impact level should
+ * fail the build, and an optional baseline of known issue rule IDs to suppress.
+ */
+
+/** @type {import('./src/types').A11yConfig} */
+module.exports = {
+  // ─── URLs to Scan ───────────────────────────────────────────────────────────
+  // Add every page you want included in the CI accessibility audit.
+  urls: [
+    "http://localhost:3000"
+  ],
+
+  // ─── Fail-Build Threshold ───────────────────────────────────────────────────
+  // Possible values (axe-core impact levels, most → least severe):
+  //   'critical' | 'serious' | 'moderate' | 'minor'
+  //
+  // The build will exit with code 1 if ANY violation at or above this
+  // severity level is detected (after baseline suppression).
+  //
+  // Example:
+  //   'critical'  → only critical violations fail the build
+  //   'serious'   → critical + serious violations fail the build
+  //   'moderate'  → critical + serious + moderate violations fail the build
+  failOn: "critical",
+
+  // ─── Baseline (Known Issues to Suppress) ────────────────────────────────────
+  // List axe-core rule IDs whose violations you have acknowledged and
+  // intentionally accepted (technical debt, vendor constraint, etc.).
+  // These are silenced in the report and do NOT count toward the fail threshold.
+  //
+  // Run `node dist/index.js list-rules` to see all available rule IDs.
+  baseline: [
+    "color-contrast",
+    "landmark-one-main",
+  ],
+
+  // ─── axe-core Run Options (optional) ────────────────────────────────────────
+  // Pass any valid AxeRunOptions here to fine-tune what axe checks.
+  // See: https://github.com/dequelabs/axe-core/blob/develop/doc/API.md#options-parameter
+  axeOptions: {
+    // Restrict scan to WCAG 2.1 / 2.2 Level AA tags only.
+    runOnly: {
+      type: "tag",
+      values: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+    },
+  },
+
+  // Override the impact level for specific rules
+  levelOverrides: {
+    'color-contrast': 'serious',
+
+  },
+
+  // ─── Browser / Navigation Options (optional) ────────────────────────────────
+  browserOptions: {
+    // Milliseconds to wait after networkidle before running axe.
+    // Increase for pages with heavy lazy-loading.
+    extraWaitMs: 500,
+
+    // Playwright viewport for the scan.
+    viewport: { width: 1280, height: 720 },
+  },
+};
